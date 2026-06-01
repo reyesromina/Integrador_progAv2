@@ -59,11 +59,6 @@ public class RegisterUserUseCase implements RegisterUserInput {
         System.out.println("Refresh token generado");
         TokenResponse tokenResponse = new TokenResponse(accessToken, refreshToken);
 
-
-
-
-
-
         return tokenResponse;
     }
 }
