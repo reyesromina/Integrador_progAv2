@@ -1,8 +1,9 @@
 package input;
 
+import input.dto.TokenResponse;
 import model.User;
 
 public interface RegisterUserInput {
 
-    User registerUser(String email,String password);
+    TokenResponse registerUser(String email, String password);
 }

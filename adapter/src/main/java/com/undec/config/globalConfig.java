@@ -3,9 +3,7 @@ package com.undec.config;
 import input.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import output.OrderRepository;
-import output.PdfGeneratorPort;
-import output.UserRepository;
+import output.*;
 import usecase.*;
 
 import java.time.Clock;
@@ -20,8 +18,8 @@ public class globalConfig {
     }
 
     @Bean
-    public RegisterUserInput registerUserInput(UserRepository userRepository, Clock clock) {
-        return new RegisterUserUseCase(userRepository, clock);
+    public RegisterUserInput registerUserInput(UserRepository userRepository, Clock clock, PasswordEncoderPort passwordEncoder, TokenService tokenService) {
+        return new RegisterUserUseCase(userRepository, clock,passwordEncoder,tokenService);
     }
 
 

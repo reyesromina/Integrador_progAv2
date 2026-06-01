@@ -8,6 +8,7 @@ import input.CreateOrderInput;
 import input.GenerateUserActivityReportPDFInput;
 import input.GetUserByIdInput;
 import input.RegisterUserInput;
+import input.dto.TokenResponse;
 import model.Order;
 import model.User;
 import org.springframework.http.HttpHeaders;
@@ -77,12 +78,12 @@ public class ControllerUser {
 
     }
 
-    @PostMapping
+    @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody UserRequest request) {
         try {
-            User newUser = registerUserInput.registerUser(request.getEmail(), request.getPassword());
+            TokenResponse newUser = registerUserInput.registerUser(request.getEmail(), request.getPassword());
 
-            return ResponseEntity.status(201).body(UserResponse.fromDomainUser(newUser));
+            return ResponseEntity.status(201).body(newUser);
 
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
